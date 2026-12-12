@@ -29,6 +29,9 @@ public static class ConcurrentQueueStringExtension
         if (queue is null)
             throw new ArgumentNullException(nameof(queue));
 
+        if (queue.IsEmpty)
+            return null;
+
         string? last = null;
 
         using IEnumerator<string> enumerator = queue.GetEnumerator();
